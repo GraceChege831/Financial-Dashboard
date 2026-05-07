@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Dashboard</title>
+    <style>
+        /* This is the CSS to make it look clean and modern */
+        body { 
+            font-family: Arial, sans-serif; 
+            background-color: #f4f4f9; 
+            padding: 20px; 
+        }
+        .container { 
+            max-width: 500px; 
+            margin: auto; 
+            background: white; 
+            padding: 30px; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+        }
+        h2 { text-align: center; color: #333; }
+        label { font-weight: bold; display: block; margin-top: 15px; }
+        input, select { 
+            width: 100%; 
+            padding: 10px; 
+            margin-top: 5px; 
+            border: 1px solid #ccc; 
+            border-radius: 5px; 
+            box-sizing: border-box; /* Keeps inputs from spilling over the edges */
+        }
+        button { 
+            margin-top: 20px; 
+            width: 100%; 
+            padding: 12px; 
+            background-color: #28a745; 
+            color: white; 
+            border: none; 
+            border-radius: 5px; 
+            font-size: 16px; 
+            cursor: pointer; 
+        }
+        button:hover { background-color: #218838; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>💸 Cash Flow Tracker</h2>
+        <div style="background-color: #e9ecef; padding: 15px; border-radius: 8px; text-align: center; margin-bottom: 20px;">
+            <h3 style="margin: 0; color: #333;">Net Balance</h3>
+            <h1 style="margin: 5px 0; color: #007bff;">KES {{ balance }}</h1>
+            
+            <div style="display: flex; justify-content: space-between; margin-top: 10px;">
+                <div style="color: #28a745; font-weight: bold;">
+                    📈 Income: KES {{ income }}
+                </div>
+                <div style="color: #dc3545; font-weight: bold;">
+                    📉 Expenses: KES {{ expense }}
+                </div>
+            </div>
+        </div>
+        <hr style="border: 0; height: 1px; background: #ccc; margin-bottom: 20px;">
+        
+        <form action="/submit" method="POST">
+            
+            <label for="date">Date</label>
+            <input type="date" id="date" name="date" required>
+
+            <label for="type">Transaction Type</label>
+            <select id="type" name="type">
+                <option value="Income">Income</option>
+                <option value="Expense">Expense</option>
+            </select>
+
+            <label for="category">Category</label>
+            <select id="category" name="category">
+                <option value="Food">Food</option>
+                <option value="Transport">Transport</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Pocket Money">Pocket Money</option>
+                <option value="Work Tips">Work Tips</option>
+                <option value="Gifts">Gifts</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="description">Description</label>
+            <input type="text" id="description" name="description" placeholder="e.g., Bus fare, Lunch..." required>
+
+            <label for="amount">Amount</label>
+            <input type="number" id="amount" name="amount" min="1" step="0.01" required>
+
+            <button type="submit">Add Transaction</button>
+ </form>
+ <h3 style="margin-top: 40px; border-bottom: 2px solid #ccc; padding-bottom: 5px; color: #333;">Recent Transactions</h3>
+        
+        <table style="width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px;">
+            <thead>
+                <tr style="background-color: #f8f9fa; border-bottom: 2px solid #dee2e6; text-align: left;">
+                    <th style="padding: 10px;">Date</th>
+                    <th style="padding: 10px;">Description</th>
+                    <th style="padding: 10px;">Category</th>
+                    <th style="padding: 10px;">Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for txn in transactions %}
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 10px;">{{ txn.Date }}</td>
+                    <td style="padding: 10px;">{{ txn.Description }}</td>
+                    <td style="padding: 10px;">{{ txn.Category }}</td>
+                    
+                    <td style="padding: 10px; font-weight: bold; color: {% if txn.Type == 'Income' %}#28a745{% else %}#dc3545{% endif %};">
+                        {% if txn.Type == 'Expense' %}-{% endif %}KES {{ txn.Amount }}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" style="padding: 15px; text-align: center; color: #888;">No transactions logged yet. Add one above!</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>b 
+    </div>
+
+</body>
+</html>
