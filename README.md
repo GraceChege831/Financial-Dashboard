@@ -50,7 +50,7 @@ Financial-Dashboard/
 ├── transactions.csv        # CSV storage for income, budgets & savings
 ├── app.py                  # Placeholder / alternate entry point (optional)
 └── README.md
-```
+````
 
 ## Roadmap
 
@@ -62,4 +62,7 @@ Financial-Dashboard/
 ## Author
 
 **Grace Chege**: [GitHub](https://github.com/GraceChege831) · [LinkedIn](https://linkedin.com/in/grace-chege-338966340)
-````
+
+```
+
+```
