@@ -1,15 +1,14 @@
-Personal Finance Web Dashboard
+## Personal Finance Web Dashboard
 
 A lightweight web app built with Python (Flask) for tracking income sources, managing monthly budgets and following savings goals. Data is kept in plain CSV files, so there is no database to set up.
 
-<!-- Add this line once deployed: **Live demo:** https://your-app.onrender.com -->
-Features
+
+##Features
 Income tracking: log and review multiple income sources in one place.
 Monthly budgeting: set monthly budget allocations and compare them against spending.
 Savings goals: track progress toward personal savings targets over time.
 Simple storage: records live in local CSV files, so you can open or back them up in any spreadsheet tool.
-Screenshots
-<!-- Add 1-2 screenshots, e.g. ![Dashboard](static/screenshots/dashboard.png) -->
+
 Tech Stack
 Layer	Tools
 Backend	Python, Flask
@@ -37,7 +36,7 @@ python app.py
 
 Then open http://127.0.0.1:5000 in your browser.
 
-Project Structure
+## Project Structure
 text
 personal-finance-dashboard/
 ├── app.py              # Flask application and routes
@@ -46,7 +45,7 @@ personal-finance-dashboard/
 ├── data/               # CSV files for income, budgets and savings
 ├── requirements.txt    # Python dependencies
 └── README.md
-Roadmap
+## Roadmap
 Charts for spending and savings trends (Matplotlib or Chart.js)
 Monthly summary and CSV export
 Input validation and unit tests
