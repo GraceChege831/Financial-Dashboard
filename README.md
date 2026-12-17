@@ -20,37 +20,37 @@ A lightweight web app built with **Python (Flask)** for tracking income sources,
 
 ## Getting Started
 
-**Prerequisites:** Python 3.9 or newer.
-
-```bash
+````bash
 # 1. Clone the repository
-git clone https://github.com/GraceChege831/personal-finance-dashboard.git
-cd personal-finance-dashboard
+git clone https://github.com/GraceChege831/Financial-Dashboard.git
+cd Financial-Dashboard
 
-# 2. (Optional) create a virtual environment
+# 2. (Optional) Create and activate a virtual environment
 python -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\activate
+source venv/Scripts/activate     # Mac/Linux: source venv/bin/activate
 
 # 3. Install dependencies
-pip install -r requirements.txt
+pip install flask
 
 # 4. Run the app
-python app.py
-```
+python Financial_Dashboard.py
+
 
 Then open <http://127.0.0.1:5000> in your browser.
 
 ## Project Structure
 
 ```text
-personal-finance-dashboard/
-├── app.py              # Flask application and routes
-├── templates/          # HTML templates
-├── static/             # CSS stylesheets and assets
-├── data/               # CSV files for income, budgets and savings
-├── requirements.txt    # Python dependencies
+Financial-Dashboard/
+├── Financial_Dashboard.py  # Main Flask application and routes
+├── templates/
+│   └── index.html          # HTML template
+├── static/
+│   └── style.css           # CSS stylesheet
+├── transactions.csv        # CSV storage for income, budgets & savings
+├── app.py                  # Placeholder / alternate entry point (optional)
 └── README.md
-```
+
 
 ## Roadmap
 
@@ -61,4 +61,5 @@ personal-finance-dashboard/
 
 ## Author
 
-**Grace Chege**: [GitHub](https://github.com/GraceChege831) · [LinkedIn](https://linkedin.com/in/grace-chege)
+**Grace Chege**: [GitHub](https://github.com/GraceChege831) · [LinkedIn](https://linkedin.com/in/grace-chege-338966340)
+````
