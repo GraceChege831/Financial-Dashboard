@@ -36,7 +36,7 @@ pip install flask
 python Financial_Dashboard.py
 
 
-Then open <http://127.0.0.1:5000> in your browser.
+ Then open http://127.0.0.1:5000 in your browser.
 
 ## Project Structure
 
@@ -50,7 +50,7 @@ Financial-Dashboard/
 ├── transactions.csv        # CSV storage for income, budgets & savings
 ├── app.py                  # Placeholder / alternate entry point (optional)
 └── README.md
-
+```
 
 ## Roadmap
 
