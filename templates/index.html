@@ -1,127 +1,463 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Finance Dashboard</title>
-    <style>
-        /* This is the CSS to make it look clean and modern */
-        body { 
-            font-family: Arial, sans-serif; 
-            background-color: #f4f4f9; 
-            padding: 20px; 
-        }
-        .container { 
-            max-width: 500px; 
-            margin: auto; 
-            background: white; 
-            padding: 30px; 
-            border-radius: 10px; 
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
-        }
-        h2 { text-align: center; color: #333; }
-        label { font-weight: bold; display: block; margin-top: 15px; }
-        input, select { 
-            width: 100%; 
-            padding: 10px; 
-            margin-top: 5px; 
-            border: 1px solid #ccc; 
-            border-radius: 5px; 
-            box-sizing: border-box; /* Keeps inputs from spilling over the edges */
-        }
-        button { 
-            margin-top: 20px; 
-            width: 100%; 
-            padding: 12px; 
-            background-color: #28a745; 
-            color: white; 
-            border: none; 
-            border-radius: 5px; 
-            font-size: 16px; 
-            cursor: pointer; 
-        }
-        button:hover { background-color: #218838; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinaTrack</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style>
+  /* Minah by AfkariStudio: install it, or put Minah.ttf / Minah.otf beside this file */
+  @font-face {
+    font-family: 'FinaLogo';
+    src: local('Minah'), local('Minah Regular'), url('Minah.ttf'), url('Minah.otf');
+  }
+</style>
+<style type="text/tailwindcss">
+  .card { @apply rounded-xl border border-slate-200 bg-white p-4 shadow-sm; }
+  .field { @apply w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-2 focus:outline-slate-600; }
+  .btn { @apply cursor-pointer rounded-lg bg-slate-800 px-4 py-2 text-sm font-medium text-white hover:bg-slate-900; }
+  .btn2 { @apply cursor-pointer rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-100; }
+  .link { @apply cursor-pointer text-xs text-slate-500 underline hover:text-slate-900; }
+</style>
 </head>
-<body>
+<body class="min-h-screen bg-slate-50 text-slate-900">
+<div class="mx-auto max-w-5xl space-y-4 p-4">
 
-    <div class="container">
-        <h2>💸 Cash Flow Tracker</h2>
-        <div style="background-color: #e9ecef; padding: 15px; border-radius: 8px; text-align: center; margin-bottom: 20px;">
-            <h3 style="margin: 0; color: #333;">Net Balance</h3>
-            <h1 style="margin: 5px 0; color: #007bff;">KES {{ balance }}</h1>
-            
-            <div style="display: flex; justify-content: space-between; margin-top: 10px;">
-                <div style="color: #28a745; font-weight: bold;">
-                    📈 Income: KES {{ income }}
-                </div>
-                <div style="color: #dc3545; font-weight: bold;">
-                    📉 Expenses: KES {{ expense }}
-                </div>
-            </div>
-        </div>
-        <hr style="border: 0; height: 1px; background: #ccc; margin-bottom: 20px;">
-        
-        <form action="/submit" method="POST">
-            
-            <label for="date">Date</label>
-            <input type="date" id="date" name="date" required>
-
-            <label for="type">Transaction Type</label>
-            <select id="type" name="type">
-                <option value="Income">Income</option>
-                <option value="Expense">Expense</option>
-            </select>
-
-            <label for="category">Category</label>
-            <select id="category" name="category">
-                <option value="Food">Food</option>
-                <option value="Transport">Transport</option>
-                <option value="Entertainment">Entertainment</option>
-                <option value="Pocket Money">Pocket Money</option>
-                <option value="Work Tips">Work Tips</option>
-                <option value="Gifts">Gifts</option>
-                <option value="Other">Other</option>
-            </select>
-
-            <label for="description">Description</label>
-            <input type="text" id="description" name="description" placeholder="e.g., Bus fare, Lunch..." required>
-
-            <label for="amount">Amount</label>
-            <input type="number" id="amount" name="amount" min="1" step="0.01" required>
-
-            <button type="submit">Add Transaction</button>
- </form>
- <h3 style="margin-top: 40px; border-bottom: 2px solid #ccc; padding-bottom: 5px; color: #333;">Recent Transactions</h3>
-        
-        <table style="width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px;">
-            <thead>
-                <tr style="background-color: #f8f9fa; border-bottom: 2px solid #dee2e6; text-align: left;">
-                    <th style="padding: 10px;">Date</th>
-                    <th style="padding: 10px;">Description</th>
-                    <th style="padding: 10px;">Category</th>
-                    <th style="padding: 10px;">Amount</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for txn in transactions %}
-                <tr style="border-bottom: 1px solid #eee;">
-                    <td style="padding: 10px;">{{ txn.Date }}</td>
-                    <td style="padding: 10px;">{{ txn.Description }}</td>
-                    <td style="padding: 10px;">{{ txn.Category }}</td>
-                    
-                    <td style="padding: 10px; font-weight: bold; color: {% if txn.Type == 'Income' %}#28a745{% else %}#dc3545{% endif %};">
-                        {% if txn.Type == 'Expense' %}-{% endif %}KES {{ txn.Amount }}
-                    </td>
-                </tr>
-                {% else %}
-                <tr>
-                    <td colspan="4" style="padding: 15px; text-align: center; color: #888;">No transactions logged yet. Add one above!</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>b 
+  <header class="space-y-2">
+    <h1 class="text-6xl font-bold text-black" style="font-family: 'FinaLogo', 'Caveat', cursive">FinaTrack</h1>
+    <div class="flex flex-wrap gap-2">
+      <select id="currency" class="field !w-auto" aria-label="Currency">
+        <option>KES</option><option>USD</option><option>EUR</option><option>GBP</option><option>UGX</option><option>TZS</option>
+      </select>
+      <input id="month" type="month" class="field !w-auto" aria-label="Month">
     </div>
+  </header>
 
+  <section class="card flex flex-wrap items-center gap-2">
+    <p id="status" class="mr-auto text-sm" role="status"></p>
+    <button id="connect" class="btn">Connect data folder</button>
+    <label class="btn2">Import CSV<input id="import" type="file" accept=".csv" multiple class="hidden"></label>
+    <button id="export" class="btn2">Download CSVs</button>
+  </section>
+
+  <nav id="tabs" class="flex flex-wrap gap-2"></nav>
+  <main id="view" class="space-y-4"></main>
+</div>
+
+<script>
+const FILES = {
+  income:        ['id','date','source','amount','note'],
+  expenses:      ['id','date','category','amount','note'],
+  budgets:       ['month','category','amount'],
+  goals:         ['id','name','target','target_date'],
+  contributions: ['id','goal_id','date','amount']
+};
+const TABS = ['Home','Income','Expenses','Budget','Savings'];
+const KEY = 'financeTracker.v1';
+const $ = s => document.querySelector(s);
+const empty = () => Object.fromEntries(Object.keys(FILES).map(k => [k, []]));
+
+let db = empty(), dir = null, stamps = {}, unsaved = false, tab = 'Home';
+let queue = Promise.resolve();
+
+/* ---------- helpers ---------- */
+const pad = n => String(n).padStart(2, '0');
+const now = new Date();
+const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sum = rows => rows.reduce((t, r) => t + Math.round(r.amount * 100), 0) / 100;
+const money = n => `${$('#currency').value} ${n.toLocaleString(undefined, {maximumFractionDigits: 2})}`;
+const inMonth = rows => rows.filter(r => r.date.startsWith($('#month').value));
+const same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
+// "2026-12-22" -> "Tuesday, 22 December 2026"
+const fullDate = d => d ? new Date(d + 'T00:00').toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long', year:'numeric'}).replace(/^(\w+),? /, '$1, ') : '';
+const fullMonth = m => new Date(m + '-01T00:00').toLocaleDateString('en-GB', {month:'long', year:'numeric'});
+const hasData = () => Object.values(db).some(a => a.length);
+
+/* ---------- CSV ---------- */
+function toCSV(name) {
+  const cell = v => {
+    let s = String(v ?? '');
+    // stop spreadsheets running text as a formula
+    if (typeof v === 'string' && /^[=+\-@]/.test(s) && isNaN(Number(s))) s = "'" + s;
+    return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  return '\uFEFF' + [FILES[name], ...db[name].map(r => FILES[name].map(h => r[h]))]
+    .map(row => row.map(cell).join(',')).join('\r\n');
+}
+
+function fromCSV(name, text) {
+  text = text.replace(/^\uFEFF/, '');
+  const firstLine = text.split(/\r?\n/)[0];
+  const sep = firstLine.includes(';') && !firstLine.includes(',') ? ';' : ',';
+  const rows = [];
+  let row = [], val = '', quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c === '"' && text[i + 1] === '"') { val += '"'; i++; }
+      else if (c === '"') quoted = false;
+      else val += c;
+    } else if (c === '"') quoted = true;
+    else if (c === sep) { row.push(val); val = ''; }
+    else if (c === '\n') { row.push(val); rows.push(row); row = []; val = ''; }
+    else if (c !== '\r') val += c;
+  }
+  if (val || row.length) { row.push(val); rows.push(row); }
+  if (!rows.length) return [];
+
+  const head = rows.shift().map(h => h.trim().toLowerCase());
+  const missing = FILES[name].filter(h => !head.includes(h));
+  if (missing.length) throw new Error(`${name}.csv is missing column(s): ${missing.join(', ')}`);
+
+  return rows.map((r, i) => ({r, line: i + 2}))
+    .filter(({r}) => r.some(v => v.trim()))
+    .map(({r, line}) => Object.fromEntries(FILES[name].map(h => {
+      let v = (r[head.indexOf(h)] ?? '').replace(/^'(?=[=+\-@])/, '');
+      const fail = why => { throw new Error(`${name}.csv row ${line}: ${why}`); };
+      if (h === 'amount' || h === 'target') {
+        const n = Number(v.replace(/[,\s]/g, ''));
+        if (!v.trim() || !Number.isFinite(n)) fail(`"${v}" is not a number`);
+        return [h, n];
+      }
+      if ((h === 'date' || (h === 'target_date' && v)) && !/^\d{4}-\d{2}-\d{2}$/.test(v)) fail(`date "${v}" must be YYYY-MM-DD`);
+      if (h === 'month' && !/^\d{4}-\d{2}$/.test(v)) fail(`month "${v}" must be YYYY-MM`);
+      return [h, v];
+    })));
+}
+
+/* ---------- storage ---------- */
+function cache() {
+  try { localStorage.setItem(KEY, JSON.stringify({db, unsaved, currency: $('#currency').value})); }
+  catch { status('⚠️ Browser backup unavailable. Download your CSVs before closing.'); }
+}
+
+function status(msg) {
+  $('#status').textContent = msg || (dir
+    ? `✅ Saving to CSV files in "${dir.name}"`
+    : unsaved ? '⚠️ Changes are only in this browser. Connect a folder or download your CSVs.'
+    : 'Connect a folder to keep your records as CSV files.');
+}
+
+async function readFile(folder, name) {
+  try { return await (await folder.getFileHandle(`${name}.csv`)).getFile(); }
+  catch (e) { if (e.name === 'NotFoundError') return null; throw e; }
+}
+
+async function writeAll() {
+  const folder = dir;
+  if (!folder) return;
+  // never overwrite edits made in another program
+  for (const name in FILES) {
+    const f = await readFile(folder, name);
+    if ((f?.lastModified ?? 0) !== (stamps[name] ?? 0))
+      throw new Error(`${name}.csv changed outside the app. Download your CSVs to keep this session's changes, then reconnect the folder.`);
+  }
+  for (const name in FILES) {
+    const handle = await folder.getFileHandle(`${name}.csv`, {create: true});
+    const w = await handle.createWritable();
+    await w.write(toCSV(name));
+    await w.close();
+    stamps[name] = (await handle.getFile()).lastModified;
+  }
+  unsaved = false;
+}
+
+function save() {
+  unsaved = true;
+  cache();
+  render();
+  queue = queue.then(writeAll).then(() => { cache(); status(); })
+    .catch(e => status(`⚠️ Not saved to folder: ${e.message}`));
+}
+
+$('#connect').onclick = async () => {
+  if (!window.showDirectoryPicker)
+    return alert('This browser cannot write to folders. Use desktop Chrome or Edge, or use Import CSV and Download CSVs.');
+  try {
+    const folder = await showDirectoryPicker({mode: 'readwrite'});
+    await queue;
+    const loaded = empty(), newStamps = {};
+    let found = 0;
+    for (const name in FILES) {
+      const f = await readFile(folder, name);
+      if (!f) continue;
+      loaded[name] = fromCSV(name, await f.text());
+      newStamps[name] = f.lastModified;
+      found++;
+    }
+    if (found && unsaved && hasData() &&
+        !confirm('Load the folder\'s records? This replaces changes held only in this browser. Cancel and download your CSVs first if you need them.')) return;
+    if (found) db = loaded;
+    dir = folder; stamps = newStamps;
+    await writeAll();
+    cache(); render(); status();
+  } catch (e) {
+    if (e.name !== 'AbortError') status(`⚠️ Could not connect: ${e.message}`);
+  }
+};
+
+$('#import').onchange = async e => {
+  try {
+    const next = {};
+    for (const file of e.target.files) {
+      const name = Object.keys(FILES).find(n => file.name.toLowerCase().startsWith(n));
+      if (!name) throw new Error(`"${file.name}" is not one of: ${Object.keys(FILES).join(', ')}`);
+      next[name] = fromCSV(name, await file.text());
+    }
+    if (confirm(`Replace these records with the imported files: ${Object.keys(next).join(', ')}?`)) {
+      Object.assign(db, next);
+      save();
+    }
+  } catch (err) { alert(err.message); }
+  e.target.value = '';
+};
+
+$('#export').onclick = () => Object.keys(FILES).forEach((name, i) => setTimeout(() => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([toCSV(name)], {type: 'text/csv'}));
+  a.download = `${name}.csv`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}, i * 300));
+
+/* ---------- views ---------- */
+const bar = (value, max, color) => `
+  <div class="h-2 overflow-hidden rounded-full bg-slate-200">
+    <div class="h-full ${color}" style="width:${max > 0 ? Math.max(0, Math.min(100, value / max * 100)) : value > 0 ? 100 : 0}%"></div>
+  </div>`;
+const stat = (label, value, color = '') => `
+  <div class="card"><p class="text-sm text-slate-500">${label}</p><p class="text-xl font-bold ${color}">${money(value)}</p></div>`;
+const none = text => `<p class="py-4 text-center text-sm text-slate-500">${text}</p>`;
+const input = (name, attrs) => {
+  const box = `<input name="${name}" class="field" aria-label="${attrs.match(/placeholder="([^"]*)"/)?.[1] ?? name}" ${attrs}>`;
+  if (!attrs.includes('type="date"')) return box;
+  const value = attrs.match(/value="([^"]*)"/)?.[1];
+  const hint = name === 'target_date' ? 'Target date (optional)' : '';
+  return `<div>${box}<p class="full-date mt-1 text-xs text-slate-500" data-hint="${hint}">${fullDate(value) || hint}</p></div>`;
+};
+const form = (type, fields, button, style = '') => `
+  <form data-type="${type}" class="card grid items-start gap-2 sm:grid-cols-2 lg:grid-cols-3">${fields.join('')}<button class="btn ${style}">${button}</button></form>`;
+const del = (kind, key) => `<button class="link" data-del="${kind}" data-key="${esc(key)}">Delete</button>`;
+
+const DEFAULTS = ['Transport', 'Food', 'Entertainment'];
+function options(defaults, used) {
+  const extra = used.filter(v => v && !same(v, 'Other') && !defaults.some(d => same(d, v)));
+  return [...defaults, ...new Set(extra)];
+}
+const categories = () => options(DEFAULTS, [...db.budgets, ...db.expenses].map(r => r.category));
+const sources = () => options(['Salary', 'Pocket money'], db.income.map(r => r.source));
+const picker = (name = 'category', list = categories()) => `
+  <div class="space-y-2">
+    <select name="${name}" required class="field" aria-label="${name}">
+      <option value="">Choose ${name}</option>
+      ${list.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('')}
+      <option value="Other">Other</option>
+    </select>
+    <input name="custom" class="field hidden" aria-label="Custom ${name}" placeholder="Type a ${name} (optional)">
+  </div>`;
+
+function ledger(kind) {
+  const income = kind === 'income';
+  const color = income ? 'text-green-700' : 'text-red-700';
+  const chip = income ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800';
+  const rows = inMonth(db[kind]).sort((a, b) => b.date.localeCompare(a.date));
+  const groups = {};
+  rows.forEach(r => (groups[income ? r.source : r.category] ??= []).push(r));
+  const date = today.startsWith($('#month').value) ? today : $('#month').value + '-01';
+  const fields = [input('date', `type="date" required value="${date}"`),
+    income ? picker('source', sources()) : picker()];
+  fields.push(
+    input('amount', 'type="number" min="0.01" step="0.01" required placeholder="Amount"'),
+    input('note', 'placeholder="Note (optional)"'));
+  return form(kind, fields, income ? 'Add income' : 'Add expense',
+      income ? '!bg-green-700 hover:!bg-green-800' : '!bg-red-700 hover:!bg-red-800') +
+    `<div class="card"><h2 class="mb-2 font-semibold">${income ? 'Income' : 'Expenses'} for ${fullMonth($('#month').value)}: <span class="${color}">${money(sum(rows))}</span></h2>
+      <div class="mb-3 flex flex-wrap gap-2">${Object.entries(groups).map(([n, g]) =>
+        `<span class="rounded-full px-3 py-1 text-sm ${chip}">${esc(n)}: ${money(sum(g))}</span>`).join('')}</div>
+      ${rows.map(r => `
+        <div class="flex items-center justify-between gap-3 border-t border-slate-100 py-2">
+          <div class="min-w-0"><p class="truncate font-medium">${esc(income ? r.source : r.category)}</p>
+            <p class="truncate text-xs text-slate-500">${fullDate(r.date)} ${esc(r.note)}</p></div>
+          <div class="shrink-0 text-right"><p class="font-semibold ${color}">${income ? '+' : '−'}${money(r.amount)}</p>${del(kind, r.id)}</div>
+        </div>`).join('') || none('Nothing logged for this period yet.')}
+    </div>`;
+}
+
+function budgetRows() {
+  const month = $('#month').value;
+  const budgets = db.budgets.filter(b => b.month === month);
+  const spent = inMonth(db.expenses);
+  const rows = budgets.map(b => ({...b, spent: sum(spent.filter(e => same(e.category, b.category)))}));
+  const other = sum(spent.filter(e => !budgets.some(b => same(b.category, e.category))));
+  return {rows, other};
+}
+
+function budgetList(editable) {
+  const {rows, other} = budgetRows();
+  return (rows.map(b => {
+    const left = Math.round((b.amount - b.spent) * 100) / 100;
+    return `<div class="space-y-1 py-2">
+      <div class="flex justify-between gap-2 text-sm"><span class="font-medium">${esc(b.category)}</span><span><span class="text-red-700">${money(b.spent)}</span> of ${money(b.amount)}</span></div>
+      ${bar(b.spent, b.amount, 'bg-red-600')}
+      <div class="flex justify-between text-xs"><span class="${left < 0 ? 'font-semibold text-red-700' : 'text-slate-500'}">${left < 0 ? 'Over by ' + money(-left) : money(left) + ' left'}</span>
+      ${editable ? del('budgets', b.category) : ''}</div></div>`;
+  }).join('') || none('No budget set for this month.')) +
+  (other ? `<p class="mt-2 text-sm text-red-700">Spending with no budget: ${money(other)}</p>` : '');
+}
+
+function goalList(editable) {
+  return db.goals.map(g => {
+    const entries = db.contributions.filter(c => c.goal_id === g.id);
+    const saved = sum(entries), left = Math.max(0, g.target - saved);
+    let hint = left ? `${money(left)} to go` : '🎉 Goal reached';
+    if (left && g.target_date) {
+      if (g.target_date < today) hint += ' · target date has passed';
+      else {
+        const [y, m] = g.target_date.split('-').map(Number);
+        const months = Math.max(1, (y - now.getFullYear()) * 12 + m - now.getMonth() - 1);
+        hint += ` · about ${money(Math.ceil(left / months))} a month until ${fullDate(g.target_date)}`;
+      }
+    }
+    return `<div class="${editable ? 'card' : 'py-2'} space-y-2">
+      <div class="flex flex-wrap justify-between gap-2"><span class="font-semibold">${esc(g.name)}</span><span class="text-sm">${money(saved)} of ${money(g.target)}</span></div>
+      ${bar(saved, g.target, 'bg-sky-600')}
+      <p class="text-xs text-slate-500">${hint}</p>
+      ${editable ? `
+        <form data-type="contributions" data-goal="${esc(g.id)}" class="grid gap-2 sm:grid-cols-3">
+          ${input('date', `type="date" required value="${today}"`)}
+          ${input('amount', 'type="number" step="0.01" required placeholder="Amount (negative to withdraw)"')}
+          <button class="btn2">Add money</button>
+        </form>
+        <details class="text-sm"><summary class="cursor-pointer text-slate-500">History (${entries.length})</summary>
+          ${entries.sort((a, b) => b.date.localeCompare(a.date)).map(c => `
+            <div class="flex justify-between py-1"><span>${fullDate(c.date)}: ${money(c.amount)}</span>${del('contributions', c.id)}</div>`).join('')}
+        </details>
+        ${del('goals', g.id)}` : ''}
+    </div>`;
+  }).join('') || none('No savings goals yet.');
+}
+
+const views = {
+  Home() {
+    const inc = sum(inMonth(db.income)), exp = sum(inMonth(db.expenses)), net = Math.round((inc - exp) * 100) / 100;
+    return `<div class="grid gap-3 sm:grid-cols-3">
+        ${stat('Income', inc, 'text-green-700')}${stat('Expenses', exp, 'text-red-700')}${stat('Balance', net, net < 0 ? 'text-red-700' : 'text-green-700')}</div>
+      <p class="text-xs text-slate-500">Totals are for ${fullMonth($('#month').value)}. Budgets are always monthly.</p>
+      <div class="grid gap-4 md:grid-cols-2">
+        <div class="card"><h2 class="font-semibold">Budget</h2>${budgetList(false)}</div>
+        <div class="card"><h2 class="font-semibold">Savings goals</h2>${goalList(false)}</div>
+      </div>`;
+  },
+  Income: () => ledger('income'),
+  Expenses: () => ledger('expenses'),
+  Budget() {
+    const total = sum(budgetRows().rows), income = sum(inMonth(db.income));
+    return form('budgets', [
+        picker(),
+        input('amount', 'type="number" min="0.01" step="0.01" required placeholder="Monthly limit"')
+      ], 'Set budget') +
+      `<div class="card"><div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="font-semibold">Budgeted: ${money(total)} <span class="text-sm font-normal text-slate-500">(income ${money(income)})</span></h2>
+        <button id="copy" class="btn2">Copy previous month</button></div>${budgetList(true)}</div>`;
+  },
+  Savings: () => form('goals', [
+      input('name', 'required placeholder="Goal name"'),
+      input('target', 'type="number" min="0.01" step="0.01" required placeholder="Target amount"'),
+      input('target_date', 'type="date" title="Target date (optional)"')
+    ], 'Add goal') + goalList(true)
+};
+
+const PATHS = {
+  Home: 'M3 11 12 3l9 8M5 10v10h5v-6h4v6h5V10',
+  Income: 'M12 3v12m-5-5 5 5 5-5M4 21h16',                       // money coming in
+  Expenses: 'M12 15V3M7 8l5-5 5 5M4 21h16',                      // money going out
+  Budget: 'M21 12a9 9 0 1 1-9-9v9zM15 3.5A9 9 0 0 1 20.5 9H15z', // pie chart
+  Savings: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15 9c-.5-1-1.600-1.500-3-1.500-1.700 0-3 .900-3 2.200 0 3 6 1.500 6 4.500 0 1.400-1.300 2.300-3 2.300-1.400 0-2.600-.600-3-1.600M12 6v1.500m0 9V18' // coin
+};
+const icon = t => `<svg class="pointer-events-none mr-1 inline size-4 align-[-2px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${PATHS[t]}"/></svg>`;
+
+function render() {
+  $('#tabs').innerHTML = TABS.map(t => `<button class="${t === tab ? 'btn' : 'btn2'}" data-tab="${t}">${icon(t)}${t}</button>`).join('');
+  $('#view').innerHTML = views[tab]();
+}
+
+/* ---------- events ---------- */
+$('#tabs').onclick = e => {
+  if (e.target.dataset.tab) { tab = e.target.dataset.tab; render(); }
+};
+
+$('#view').addEventListener('submit', e => {
+  e.preventDefault();
+  const type = e.target.dataset.type;
+  const data = Object.fromEntries(new FormData(e.target));
+  for (const k in data) data[k] = data[k].trim();
+  for (const k of ['category', 'source']) if (data[k] === 'Other' && data.custom) data[k] = data.custom;
+  delete data.custom;
+  if (['source','category','name'].some(k => k in data && !data[k])) return alert('Please enter a name.');
+  if ('amount' in data) data.amount = Number(data.amount);
+  if ('target' in data) data.target = Number(data.target);
+
+  // reuse the existing spelling so "food" and "Food" stay together
+  if (data.source) data.source = sources().find(v => same(v, data.source)) ?? data.source;
+  if (data.category) data.category = categories().find(c => same(c, data.category)) ?? data.category;
+
+  if (type === 'budgets') {
+    const month = $('#month').value;
+    db.budgets = db.budgets.filter(b => !(b.month === month && same(b.category, data.category)));
+    db.budgets.push({month, ...data});
+  } else {
+    if (type === 'contributions') data.goal_id = e.target.dataset.goal;
+    db[type].push({id: uid(), ...data});
+    if (data.date && type !== 'contributions') {
+      $('#month').value = data.date.slice(0, 7);
+    }
+  }
+  save();
+});
+
+$('#view').addEventListener('click', e => {
+  if (e.target.id === 'copy') {
+    const [y, m] = $('#month').value.split('-').map(Number);
+    const prev = m === 1 ? `${y - 1}-12` : `${y}-${pad(m - 1)}`;
+    const add = db.budgets.filter(b => b.month === prev &&
+      !db.budgets.some(x => x.month === $('#month').value && same(x.category, b.category)));
+    if (!add.length) return alert(`Nothing new to copy from ${fullMonth(prev)}.`);
+    db.budgets.push(...add.map(b => ({...b, month: $('#month').value})));
+    return save();
+  }
+  const {del: kind, key} = e.target.dataset;
+  if (!kind || !confirm('Delete this record?')) return;
+  if (kind === 'budgets') db.budgets = db.budgets.filter(b => !(b.month === $('#month').value && b.category === key));
+  else db[kind] = db[kind].filter(r => r.id !== key);
+  if (kind === 'goals') db.contributions = db.contributions.filter(c => c.goal_id !== key);
+  save();
+});
+
+$('#month').onchange = () => { if (!$('#month').value) $('#month').value = today.slice(0, 7); render(); };
+$('#view').addEventListener('change', e => {
+  if (e.target.type === 'date') {
+    const label = e.target.nextElementSibling;
+    label.textContent = fullDate(e.target.value) || label.dataset.hint;
+  }
+  if (!['category', 'source'].includes(e.target.name)) return;
+  const custom = e.target.parentElement.querySelector('[name=custom]');
+  custom.classList.toggle('hidden', e.target.value !== 'Other');
+  if (e.target.value !== 'Other') custom.value = '';
+});
+$('#currency').onchange = () => { cache(); render(); };
+window.onbeforeunload = e => { if (unsaved) e.preventDefault(); };
+
+/* ---------- start ---------- */
+try {
+  const old = JSON.parse(localStorage.getItem(KEY));
+  if (old) { db = {...empty(), ...old.db}; unsaved = old.unsaved; $('#currency').value = old.currency; }
+} catch {}
+$('#month').value = today.slice(0, 7);
+render();
+status();
+</script>
 </body>
 </html>
