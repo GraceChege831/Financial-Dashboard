@@ -68,4 +68,4 @@ def submit_transaction():
 
 # Start the server on port 5001 just to be safe from ghosts!
 if __name__ == '__main__':
-    app.run(debug=True, port=5001)
+    app.run()
