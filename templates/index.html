@@ -10,7 +10,8 @@
   /* Minah by AfkariStudio: install it, or put Minah.ttf / Minah.otf beside this file */
   @font-face {
     font-family: 'FinaLogo';
-    src: local('Minah'), local('Minah Regular'), url('Minah.ttf'), url('Minah.otf');
+    src: local('Minah'), local('Minah Regular'), url("{{ url_for('static', filename='Minah.ttf') }}");
+
   }
 </style>
 <style type="text/tailwindcss">
