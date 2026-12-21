@@ -7,12 +7,15 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 <style>
-  /* Minah by AfkariStudio: install it, or put Minah.ttf / Minah.otf beside this file */
   @font-face {
     font-family: 'FinaLogo';
-    src: local('Minah'), local('Minah Regular'), url("{{ url_for('static', filename='Minah.ttf') }}");
-
+    src: url("{{ url_for('static', filename='minah.ttf') }}") format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
   }
+</style>
+
 </style>
 <style type="text/tailwindcss">
   .card { @apply rounded-xl border border-slate-200 bg-white p-4 shadow-sm; }
